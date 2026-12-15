@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="themes/christmas.css" />
 </head>
 <body>
-  <!-- TOP BAR -->
+<!-- TOP BAR -->
   <header class="topbar">
     <div class="topbar-inner">
       <a href="#" class="brand">
@@ -26,16 +26,47 @@
       </ul>
 
       <div class="topbar-actions">
-        <span class="staff-pill" id="staff-badge">
-          <span class="staff-dot"></span>
-          <span>NV: Nhân sự</span>
-        </span>
+        <a class="btn btn-secondary topbar-call" href="tel:0967046467">Hotline: 0967 046 467</a>
 
-        <a class="btn btn-secondary topbar-call" href="tel:0967046467">0967 046 467</a>
-
+        <!-- Nút Đăng nhập mặc định (tự động ẩn khi nhân viên đã đăng nhập) -->
         <button type="button" class="btn btn-primary" id="auth-btn" onclick="handleAuthButton()">
-           NV Đăng nhập
+          NV Đăng nhập
         </button>
+
+        <!-- Cụm Avatar tròn kiểu Microsoft (có hỗ trợ ảnh thật + đổi ảnh) -->
+        <div class="user-menu" id="user-menu">
+          <button
+            type="button"
+            class="user-avatar-btn"
+            id="user-avatar-btn"
+            aria-label="Tài khoản nhân viên"
+            onclick="event.stopPropagation(); document.getElementById('user-dropdown').classList.toggle('open');">
+            <img id="user-avatar-img-small" class="user-avatar-img-small" src="" alt="Avatar" style="display: none;" />
+            <span class="user-avatar-circle" id="user-avatar-initials">NV</span>
+          </button>
+
+          <div class="user-dropdown" id="user-dropdown" onclick="event.stopPropagation();">
+            <div class="user-dropdown-header">
+              <span class="user-dropdown-company">CƠ KHÍ QUỐC DŨNG</span>
+              <button type="button" class="user-signout-link" onclick="handleAuthButton()">Đăng xuất</button>
+            </div>
+
+            <div class="user-dropdown-body">
+              <label for="avatar-file-input" class="user-avatar-upload-wrap" title="Bấm để đổi hình đại diện">
+                <img id="user-avatar-img-large" class="user-avatar-img-large" src="" alt="Avatar" style="display: none;" />
+                <div class="user-avatar-large" id="user-avatar-large">NV</div>
+                <span class="user-avatar-edit-badge">📷</span>
+              </label>
+              <input type="file" id="avatar-file-input" accept="image/png, image/jpeg, image/webp" style="display: none;" />
+
+              <div class="user-info-text">
+                <div class="user-display-name" id="user-display-name">Nhân sự</div>
+                <div class="user-display-email" id="user-display-email">staff@cokhiquocdung.vn</div>
+                <div class="user-upload-status" id="avatar-upload-status"></div>
+              </div>
+            </div>
+          </div>
+        </div>
 
         <button
           type="button"
@@ -110,7 +141,7 @@
                 </span>
               </li>
               <li><strong>Email:</strong> <span>contact@cokhiquocdung.vn</span></li>
-              <li><strong>Giờ làm:</strong> <span>Thứ 2 – Thứ 7 (08:00 – 17:30)</span></li>
+              <li><strong>Giờ làm:</strong> <span>Thứ 2 – Thứ 7 (07:30 – 17:00)</span></li>
             </ul>
           </div>
 
