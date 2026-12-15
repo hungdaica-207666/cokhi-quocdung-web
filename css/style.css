@@ -39,7 +39,7 @@ section[id] {
 }
 
 .topbar-inner {
-  width: min(1080px, 100%);
+  width: min(96%, 1800px);
   margin: 0 auto;
   padding: 10px clamp(14px, 3vw, 24px);
   display: flex;
@@ -270,7 +270,7 @@ body.is-staff .staff-pill {
 
 /* ===== MAIN CONTENT ===== */
 .container {
-  width: min(1080px, 100%);
+  width: min(96%, 1800px);
   margin: 0 auto;
   padding: clamp(24px, 3.5vw, 44px) clamp(14px, 3vw, 24px);
 }
@@ -635,7 +635,7 @@ body.is-staff .staff-job-actions {
 }
 
 .footer-inner {
-  width: min(1080px, 100%);
+  width: min(96%, 1800px);
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
