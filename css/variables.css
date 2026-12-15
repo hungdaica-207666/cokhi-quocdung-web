@@ -1,0 +1,13 @@
+:root {
+  --bg: #ffffff;
+  --topbar-bg: #f1f3f5;
+  --marquee-bg: #f8f9fa;
+  --card: #ffffff;
+  --text: #16202a;
+  --muted: #5c6b7a;
+  --border: #dfe4ea;
+  --hover-blue: #0f52ba;
+  --danger: #c92a2a;
+  --radius: 12px;
+  --topbar-h: 64px;
+}

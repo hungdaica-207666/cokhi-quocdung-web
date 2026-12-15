@@ -1,0 +1,9 @@
+
+Project name: cokhi-quocdung
+Database password: cokhi@quocdung
+
+tk: quynh@cokhiquocdung.vn
+mk: Quynh@123
+
+API URL: https://tujoigdhqxmwabokgyqo.supabase.co/rest/v1/
+API  Key: sb_publishable_2vGtGwEbcZJs-ZuLWXQYOQ_FAOz_DPb

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Công ty TNHH TM & DV Cơ Khí Quốc Dũng</title>
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg" />
+  <link rel="shortcut icon" href="assets/images/shortcuticon5.png?v=2" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="themes/christmas.css" />
+</head>
+<body>
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand">
+        <img src="assets/images/logo.jpg" alt="Logo Cơ Khí Quốc Dũng" class="brand-logo-img" />
+        <span class="brand-text">CƠ KHÍ QUỐC DŨNG</span>
+      </a>
+
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="#gioi-thieu" onclick="closeMobileMenu()">Giới thiệu</a></li>
+        <li><a href="#dia-chi" onclick="closeMobileMenu()">Địa chỉ & Bản đồ</a></li>
+        <li><a href="#tuyen-dung" onclick="closeMobileMenu()">Tuyển dụng</a></li>
+      </ul>
+
+      <div class="topbar-actions">
+        <span class="staff-pill" id="staff-badge">
+          <span class="staff-dot"></span>
+          <span>NV: Nhân sự</span>
+        </span>
+
+        <a class="btn btn-secondary topbar-call" href="tel:0967046467">0967 046 467</a>
+
+        <button type="button" class="btn btn-primary" id="auth-btn" onclick="handleAuthButton()">
+           NV Đăng nhập
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          aria-label="Mở menu"
+          onclick="document.getElementById('nav-menu').classList.toggle('open')">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MARQUEE TUYỂN DỤNG -->
+  <div class="hiring-marquee" aria-label="Thông báo tuyển dụng">
+    <div class="marquee-track" id="marquee-track"></div>
+  </div>
+
+  <!-- NỘI DUNG CHÍNH -->
+  <main class="container">
+    <!-- GIỚI THIỆU -->
+    <section id="gioi-thieu" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2>Giới thiệu công ty</h2>
+          <p>Thông tin tổng quan về doanh nghiệp, địa điểm hoạt động và cơ hội làm việc.</p>
+        </div>
+      </div>
+      <div class="about-card">
+        <p>
+          <strong>CÔNG TY TRÁCH NHIỆM HỮU HẠN THƯƠNG MẠI VÀ DỊCH VỤ CƠ KHÍ QUỐC DŨNG</strong> hoạt động tại Số 198/3 Lưu Chí Hiếu, Phường Rạch Dừa, TP.HCM, chú trọng chất lượng kỹ thuật, sự minh bạch thông tin và môi trường làm việc gắn kết lâu dài.
+        </p>
+        <p>
+          Trang thông tin này giúp khách hàng, đối tác và ứng viên dễ dàng tra cứu địa chỉ văn phòng/xưởng, xem bản đồ chỉ đường và cập nhật các vị trí đang tuyển dụng.
+        </p>
+      </div>
+    </section>
+
+    <!-- VỊ TRÍ & BẢN ĐỒ -->
+    <section id="dia-chi" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2>Vị trí & Liên hệ công ty</h2>
+          <p>Xem trực tiếp bản đồ trên trang hoặc bấm mở Google Maps để dẫn đường nhanh chóng.</p>
+        </div>
+      </div>
+
+      <div class="map-grid">
+        <div class="map-box">
+          <div class="map-frame-wrap">
+            <iframe
+              id="company-map-iframe"
+              src="https://www.google.com/maps?q=198/3+Luu+Chi+Hieu,+Phuong+Rach+Dua,+TP.+Ho+Chi+Minh&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+              title="Bản đồ vị trí Công ty Cơ Khí Quốc Dũng">
+            </iframe>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div>
+            <span class="company-badge">TRỤ SỞ CHÍNH</span>
+            <h3>CÔNG TY TNHH THƯƠNG MẠI VÀ DỊCH VỤ CƠ KHÍ QUỐC DŨNG</h3>
+            <ul class="info-list">
+              <li><strong>MST:</strong> <span>0312345678</span></li>
+              <li><strong>Địa chỉ:</strong> <span>Số 198/3 Lưu Chí Hiếu, Phường Rạch Dừa, TP.HCM</span></li>
+              <li>
+                <strong>Điện thoại:</strong>
+                <span>
+                  <a href="tel:0967046467">0967 046 467</a> – <a href="tel:0918532948">0918 532 948</a>
+                </span>
+              </li>
+              <li><strong>Email:</strong> <span>contact@cokhiquocdung.vn</span></li>
+              <li><strong>Giờ làm:</strong> <span>Thứ 2 – Thứ 7 (08:00 – 17:30)</span></li>
+            </ul>
+          </div>
+
+          <div class="actions">
+            <a
+              class="btn btn-primary"
+              href="https://www.google.com/maps/search/?api=1&query=198/3+Luu+Chi+Hieu,+Phuong+Rach+Dua,+TP.+Ho+Chi+Minh"
+              target="_blank"
+              rel="noopener noreferrer">
+              Mở Google Maps / Chỉ đường
+            </a>
+
+            <a class="btn btn-secondary" href="tel:0967046467">Gọi ngay</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TUYỂN DỤNG -->
+    <section id="tuyen-dung" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2>Tuyển dụng</h2>
+          <p>Các vị trí đang mở tuyển tại công ty. Liên hệ trực tiếp qua email hoặc hotline để ứng tuyển.</p>
+        </div>
+      </div>
+
+      <div class="staff-toolbar">
+        <div class="staff-toolbar-info">
+          <strong>Chế độ chỉnh sửa (Nhân viên):</strong> Bạn có thể thêm, sửa hoặc xóa tin tuyển dụng. Thanh chạy chữ phía trên sẽ tự cập nhật theo.
+        </div>
+        <div class="staff-toolbar-actions">
+          <button type="button" class="btn btn-primary" onclick="openJobModal()">+ Thêm tin tuyển dụng</button>
+        </div>
+      </div>
+
+      <div class="jobs-grid" id="jobs-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>© CÔNG TY TNHH THƯƠNG MẠI VÀ DỊCH VỤ CƠ KHÍ QUỐC DŨNG</span>
+      <span>Địa chỉ: Số 198/3 Lưu Chí Hiếu, Phường Rạch Dừa, TP.HCM</span>
+    </div>
+  </footer>
+
+  <!-- MODAL ĐĂNG NHẬP -->
+  <div class="modal-backdrop" id="login-modal" onclick="if(event.target===this) closeLoginModal()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Đăng nhập Nhân viên</h3>
+        <button type="button" class="modal-close" onclick="closeLoginModal()">×</button>
+      </div>
+
+      <div class="form-hint">
+        Dành cho bộ phận Nhân sự (HR) cập nhật tin tuyển dụng.<br />
+        (Khách xem web không cần đăng nhập)
+      </div>
+
+      <form onsubmit="submitLogin(event)">
+        <div class="form-group">
+          <label for="login-user">Email nhân sự</label>
+          <input id="login-user" type="email" placeholder="name@cokhiquocdung.vn" required />
+        </div>
+
+        <div class="form-group">
+          <label for="login-pass">Mật khẩu</label>
+          <input id="login-pass" type="password" placeholder="Nhập mật khẩu" required />
+        </div>
+
+        <p class="form-error" id="login-error">Sai tài khoản hoặc mật khẩu.</p>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeLoginModal()">Hủy</button>
+          <button type="submit" class="btn btn-primary">Đăng nhập</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL THÊM / SỬA TIN -->
+  <div class="modal-backdrop" id="job-modal" onclick="if(event.target===this) closeJobModal()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="job-modal-title">Thêm tin tuyển dụng</h3>
+        <button type="button" class="modal-close" onclick="closeJobModal()">×</button>
+      </div>
+
+      <form onsubmit="saveJob(event)">
+        <input type="hidden" id="job-edit-index" value="-1" />
+
+        <div class="form-group">
+          <label for="job-title-input">Chức danh *</label>
+          <input id="job-title-input" type="text" placeholder="Ví dụ: Thợ cơ khí / Hàn tiện" required />
+        </div>
+
+        <div class="form-group">
+          <label for="job-qty-input">Số lượng *</label>
+          <input id="job-qty-input" type="text" placeholder="Ví dụ: 02" required />
+        </div>
+
+        <div class="form-group">
+          <label for="job-meta-input">Hình thức làm việc</label>
+          <input id="job-meta-input" type="text" placeholder="Ví dụ: Toàn thời gian · Làm việc tại xưởng" />
+        </div>
+
+        <div class="form-group">
+          <label for="job-req-input">Yêu cầu (mỗi dòng là 1 gạch đầu dòng) *</label>
+          <textarea id="job-req-input" rows="4" placeholder="Có kinh nghiệm vận hành máy cơ khí&#10;Cẩn thận, trung thực, chịu khó" required></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeJobModal()">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu tin tuyển dụng</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Thư viện Supabase CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Các module của dự án -->
+  <script src="js/supabase-client.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/jobs.js"></script>
+  <script src="js/main.js"></script>
+  <script src="themes/christmas.js"></script>
+</body>
+</html>

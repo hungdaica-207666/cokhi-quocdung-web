@@ -1,0 +1,140 @@
+/* =========================================================
+   CHỦ ĐỀ GIÁNG SINH (CHRISTMAS THEME) - CƠ KHÍ QUỐC DŨNG
+   ========================================================= */
+
+:root {
+  --primary: #b91c1c;          /* Đỏ Noel trầm sang trọng */
+  --primary-hover: #991b1b;
+  --hover-blue: #15803d;       /* Xanh lá thông */
+  --bg: #fdfaf7;               /* Nền kem ấm */
+  --border: #f3d2d2;
+}
+
+/* 1. Thanh điều hướng Topbar */
+.topbar {
+  background: linear-gradient(180deg, #fffafa 0%, #ffffff 100%) !important;
+  border-bottom: 3px solid #b91c1c !important;
+  box-shadow: 0 4px 16px rgba(185, 28, 28, 0.08);
+}
+
+/* 2. Thanh chạy chữ (Marquee) nền xanh thông đậm, chữ sáng rõ */
+.marquee-bar {
+  background: #0f3d22 !important;
+  background-image: linear-gradient(90deg, #0b2e19 0%, #166534 50%, #0b2e19 100%) !important;
+  border-top: 2px solid #eab308 !important;
+  border-bottom: 2px solid #eab308 !important;
+}
+
+.marquee-bar * {
+  color: #fef08a !important;
+}
+
+.marquee-bar strong,
+.marquee-bar b {
+  color: #ffffff !important;
+}
+
+.marquee-bar .marquee-tag {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+  border: 1px solid #facc15 !important;
+}
+
+/* 3. Thẻ tuyển dụng */
+.job-card {
+  border-top: 3px solid #15803d;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.job-card:hover {
+  border-top-color: #b91c1c;
+  box-shadow: 0 10px 24px rgba(185, 28, 28, 0.1);
+}
+
+.job-qty {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+/* 4. Lớp chứa tuyết rơi */
+#xmas-snow-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -20px;
+  color: #bae6fd;
+  user-select: none;
+  animation: snowfall linear forwards;
+  text-shadow: 0 0 5px rgba(14, 165, 233, 0.45);
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(105vh) rotate(360deg);
+    opacity: 0.2;
+  }
+}
+
+/* 5. Tiểu cảnh Cây thông & Người tuyết nằm gọn trong hộp thoại Đăng nhập */
+#xmas-corner-decor {
+  position: absolute;
+  bottom: 6px;
+  left: 14px;
+  z-index: 1;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  transform: scale(0.68);
+  transform-origin: bottom left;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.12));
+}
+
+@keyframes twinkleLights {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.xmas-light {
+  animation: twinkleLights 1.6s infinite ease-in-out;
+}
+.xmas-light:nth-child(even) {
+  animation-delay: 0.8s;
+}
+
+/* 6. Nút tắt/bật hiệu ứng ở góc dưới bên trái */
+#xmas-toggle-btn {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  z-index: 10000;
+  background: #14532d;
+  color: #ffffff;
+  border: 1px solid #facc15;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+#xmas-toggle-btn:hover {
+  transform: translateY(-2px);
+  background: #b91c1c;
+}
