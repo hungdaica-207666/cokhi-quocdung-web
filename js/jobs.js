@@ -65,7 +65,7 @@ function renderJobs(jobs) {
 
         <div>
           <div class="actions">
-            <a class="btn btn-primary" href="mailto:contact@cokhiquocdung.vn?subject=${mailSubject}">Ứng tuyển qua Email</a>
+            <a class="btn btn-primary" href="mailto:quocdungnhansu@gmail.com?subject=${mailSubject}">Ứng tuyển qua Email</a>
           </div>
 
           <div class="staff-job-actions" style="margin-top: 12px;">
