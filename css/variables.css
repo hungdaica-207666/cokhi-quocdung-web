@@ -1,13 +1,24 @@
 :root {
-  --bg: #ffffff;
-  --topbar-bg: #f1f3f5;
-  --marquee-bg: #f8f9fa;
-  --card: #ffffff;
-  --text: #16202a;
-  --muted: #5c6b7a;
-  --border: #dfe4ea;
-  --hover-blue: #0f52ba;
-  --danger: #c92a2a;
+  /* Nền & Bề mặt */
+  --bg: #f8fafc;              /* Xám lạnh siêu nhạt giúp nổi bật các thẻ trắng */
+  --topbar-bg: #ffffff;       /* Thanh Topbar trắng tinh khiết, làm nổi logo và viền cam */
+  --marquee-bg: #f1f5f9;      /* Nền thanh chạy chữ trung tính, sạch sẽ */
+  --card: #ffffff;            /* Nền các thẻ nội dung & khung quản trị nhân viên */
+
+  /* Chữ & Viền */
+  --text: #0f172a;            /* Đen xanh đậm (Slate 900) dễ đọc */
+  --muted: #475569;           /* Xám xanh trung tính cho mô tả phụ */
+  --border: #e2e8f0;          /* Đường viền mảnh tinh tế */
+
+  /* Bộ màu nhận diện Cơ Khí Quốc Dũng (Hướng 1) */
+  --primary: #0f2557;         /* Xanh Navy đậm (nút chính, tiêu đề, avatar mặc định) */
+  --primary-hover: #1e3a8a;   /* Xanh Navy sáng hơn khi hover nút chính */
+  --accent: #ea580c;          /* Cam cơ khí từ viền logo (đường kẻ Topbar, huy hiệu) */
+  --accent-soft: #fff7ed;     /* Nền cam nhạt cho badge / nhãn nổi bật */
+  --hover-blue: #0284c7;      /* Xanh sóng biển (hover menu, link, đường dẫn) */
+  --danger: #dc2626;          /* Đỏ cảnh báo / nút Đăng xuất */
+
+  /* Kích thước & Bo góc */
   --radius: 12px;
   --topbar-h: 64px;
 }
