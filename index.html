@@ -3,118 +3,692 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Công ty TNHH TM & DV Cơ Khí Quốc Dũng</title>
-  <link rel="icon" type="image/jpeg" href="assets/images/logo_noel.png" />
+  <title>Công ty TNHH TM &amp; DV Cơ Khí Quốc Dũng</title>
+  <link rel="icon" type="image/png" href="assets/images/shortcuticon_noel.png" />
   <link rel="shortcut icon" href="assets/images/shortcuticon_noel.png?v=2" />
-  <link rel="stylesheet" href="css/variables.css" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/variables.css?v=3" />
+  <link rel="stylesheet" href="css/style.css?v=3" />
   <!-- <link rel="stylesheet" href="themes/christmas.css" /> -->
 </head>
 <body>
-<!-- TOP BAR -->
+  <!-- THANH TIẾN ĐỘ CUỘN -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       TOPBAR KÍNH MỜ & USER MENU MICROSOFT-STYLE
+       ====================================================================== -->
   <header class="topbar">
     <div class="topbar-inner">
-      <a href="#" class="brand">
-        <img src="assets/images/logo_noel.png" alt="Logo Cơ Khí Quốc Dũng" class="brand-logo-img" />
-        <span class="brand-text">CƠ KHÍ QUỐC DŨNG</span>
+      <a href="#top" class="brand">
+        <img src="assets/images/shortcuticon_noel.png" alt="Logo Cơ Khí Quốc Dũng" class="brand-logo-img" />
+        <div class="brand-meta">
+          <span class="brand-name">CƠ KHÍ QUỐC DŨNG</span>
+          <span class="brand-sub">TM &amp; DV Cơ Khí · TP.HCM</span>
+        </div>
       </a>
 
       <ul class="nav-links" id="nav-menu">
-        <li><a href="#gioi-thieu" onclick="closeMobileMenu()">Giới thiệu</a></li>
-        <li><a href="#dia-chi" onclick="closeMobileMenu()">Địa chỉ & Bản đồ</a></li>
+        <li><a href="#quyen-loi" onclick="closeMobileMenu()">Quyền lợi</a></li>
+        <li><a href="#quy-trinh" onclick="closeMobileMenu()">Quy trình</a></li>
+        <li><a href="#doi-tac" onclick="closeMobileMenu()">Môi trường dự án</a></li>
         <li><a href="#tuyen-dung" onclick="closeMobileMenu()">Tuyển dụng</a></li>
+        <li><a href="#dia-chi" onclick="closeMobileMenu()">Địa chỉ</a></li>
+        <li class="mobile-only-actions">
+          <button
+            type="button"
+            class="btn btn-accent"
+            style="width: 100%;"
+            onclick="closeMobileMenu(); openQuickApplyModal();"
+          >
+            Ứng tuyển nhanh (30 giây)
+          </button>
+          <a
+            class="btn btn-secondary tabular"
+            style="width: 100%; border-bottom: 1px solid var(--border-strong);"
+            href="tel:0967046467"
+          >
+            Gọi Hotline: 0967 046 467
+          </a>
+        </li>
       </ul>
 
       <div class="topbar-actions">
-        <a class="btn btn-secondary topbar-call" href="tel:0967046467">Hotline: 0967 046 467</a>
+        <a class="btn btn-secondary topbar-call tabular" href="tel:0967046467">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          0967 046 467
+        </a>
 
-        <!-- Nút Đăng nhập mặc định (tự động ẩn khi nhân viên đã đăng nhập) -->
+        <button type="button" class="btn btn-accent topbar-apply" onclick="openQuickApplyModal()">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Ứng tuyển nhanh
+        </button>
+
+        <!-- Móc DOM giữ nguyên cho js/auth.js (đã ẩn bằng CSS theo Combo ẩn) -->
         <button type="button" class="btn btn-primary" id="auth-btn" onclick="handleAuthButton()">
           NV Đăng nhập
         </button>
 
-        <!-- Cụm Avatar tròn kiểu Microsoft (có hỗ trợ ảnh thật + đổi ảnh) -->
+        <!-- Cụm Avatar tròn kiểu Microsoft (tự hiện khi body.is-staff) -->
         <div class="user-menu" id="user-menu">
           <button
             type="button"
             class="user-avatar-btn"
             id="user-avatar-btn"
             aria-label="Tài khoản nhân viên"
-            onclick="event.stopPropagation(); document.getElementById('user-dropdown').classList.toggle('open');">
-            <img id="user-avatar-img-small" class="user-avatar-img-small" src="" alt="Avatar" style="display: none;" />
-            <span class="user-avatar-circle" id="user-avatar-initials">NV</span>
+          >
+            <img id="user-avatar-img-small" class="user-avatar-img-small" src="" alt="Avatar" />
+            <span class="user-avatar-circle" id="user-avatar-initials">HR</span>
           </button>
 
-          <div class="user-dropdown" id="user-dropdown" onclick="event.stopPropagation();">
+          <div class="user-dropdown" id="user-dropdown">
             <div class="user-dropdown-header">
               <span class="user-dropdown-company">CƠ KHÍ QUỐC DŨNG</span>
               <button type="button" class="user-signout-link" onclick="handleAuthButton()">Đăng xuất</button>
             </div>
-
             <div class="user-dropdown-body">
               <label for="avatar-file-input" class="user-avatar-upload-wrap" title="Bấm để đổi hình đại diện">
-                <img id="user-avatar-img-large" class="user-avatar-img-large" src="" alt="Avatar" style="display: none;" />
-                <div class="user-avatar-large" id="user-avatar-large">NV</div>
-                <span class="user-avatar-edit-badge">📷</span>
+                <img id="user-avatar-img-large" class="user-avatar-img-large" src="" alt="Avatar" />
+                <div class="user-avatar-large" id="user-avatar-large">HR</div>
+                <span class="user-avatar-edit-badge">
+                  <svg class="icon" style="width:13px;height:13px;" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                </span>
               </label>
               <input type="file" id="avatar-file-input" accept="image/png, image/jpeg, image/webp" style="display: none;" />
 
               <div class="user-info-text">
                 <div class="user-display-name" id="user-display-name">Nhân sự</div>
-                <div class="user-display-email" id="user-display-email">staff@cokhiquocdung.vn</div>
+                <div class="user-display-email" id="user-display-email">quocdungnhansu@gmail.com</div>
                 <div class="user-upload-status" id="avatar-upload-status"></div>
               </div>
             </div>
           </div>
         </div>
 
-        <button
-          type="button"
-          class="menu-toggle"
-          aria-label="Mở menu"
-          onclick="document.getElementById('nav-menu').classList.toggle('open')">
-          ☰
+        <button type="button" class="menu-toggle" aria-label="Mở menu" onclick="toggleMobileMenu()">
+          <svg class="icon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- MARQUEE TUYỂN DỤNG -->
+  <!-- ======================================================================
+       THANH MARQUEE TUYỂN DỤNG
+       ====================================================================== -->
   <div class="hiring-marquee" aria-label="Thông báo tuyển dụng">
     <div class="marquee-track" id="marquee-track"></div>
   </div>
 
-  <!-- NỘI DUNG CHÍNH -->
-  <main class="container">
-    <!-- GIỚI THIỆU -->
-    <section id="gioi-thieu" class="section-block">
-      <div class="section-header">
-        <div>
-          <h2>Giới thiệu công ty</h2>
-          <p>Thông tin tổng quan về doanh nghiệp, địa điểm hoạt động và cơ hội làm việc.</p>
+  <!-- ======================================================================
+       HERO SECTION ĐIỆN ẢNH
+       ====================================================================== -->
+  <section id="top" class="hero">
+    <div class="hero-media" aria-hidden="true">
+      <img
+        class="hero-poster-bg"
+        src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1800&q=80"
+        alt=""
+      />
+      <video
+        class="hero-video"
+        autoplay
+        loop
+        muted
+        playsinline
+        poster="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1800&q=80"
+      >
+        <source
+          src="https://assets.mixkit.co/videos/preview/mixkit-welder-working-in-a-metal-workshop-43757-large.mp4"
+          type="video/mp4"
+        />
+      </video>
+    </div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="hero-blueprint" aria-hidden="true"></div>
+
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-eyebrow">
+          <span class="pulse-dot-green"></span>
+          Đang tiếp nhận hồ sơ · Định hướng 2027
+        </div>
+        <h1 class="hero-title">
+          Tay Nghề Xứng Tầm — <span class="hero-title-highlight">Việc Làm Cơ Khí</span> Bền Vững
+        </h1>
+        <p class="hero-desc">
+          Công ty TNHH TM &amp; DV Cơ Khí Quốc Dũng tuyển dụng nhân sự cơ khí làm việc trực tiếp cho công ty, tham gia thi công tại các dự án đóng tàu chuyên dụng &amp; chế tạo ngoài khơi khu vực KCN Đông Xuyên – Vũng Tàu.
+        </p>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn-accent" onclick="openQuickApplyModal()">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Ứng tuyển nhanh (30 giây)
+          </button>
+          <a class="btn btn-ghost-light" href="#tuyen-dung">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            Xem vị trí đang tuyển
+          </a>
+          <a class="btn btn-ghost-light tabular" href="tel:0967046467">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Gọi 0967 046 467
+          </a>
         </div>
       </div>
-      <div class="about-card">
-        <p>
-          <strong>CÔNG TY TRÁCH NHIỆM HỮU HẠN THƯƠNG MẠI VÀ DỊCH VỤ CƠ KHÍ QUỐC DŨNG</strong> hoạt động tại Số 198/3 Lưu Chí Hiếu, Phường Rạch Dừa, TP.HCM, chú trọng chất lượng kỹ thuật, sự minh bạch thông tin và môi trường làm việc gắn kết lâu dài.
-        </p>
-        <p>
-          Trang thông tin này giúp khách hàng, đối tác và ứng viên dễ dàng tra cứu địa chỉ văn phòng/xưởng, xem bản đồ chỉ đường và cập nhật các vị trí đang tuyển dụng.
-        </p>
-      </div>
-    </section>
 
-    <!-- VỊ TRÍ & BẢN ĐỒ -->
-    <section id="dia-chi" class="section-block">
-      <div class="section-header">
+      <!-- THẺ KÍNH MỜ CAM KẾT TUYỂN DỤNG · 2027 -->
+      <aside class="commit-card" aria-label="Cam kết tuyển dụng 2027">
+        <div class="commit-header">
+          <span class="commit-title">Cam kết tuyển dụng · 2027</span>
+          <span class="status-live">
+            <span class="pulse-dot-green"></span>
+            Đang tiếp nhận hồ sơ
+          </span>
+        </div>
+
+        <ul class="commit-list">
+          <li class="commit-item">
+            <span class="commit-check" aria-hidden="true">
+              <svg class="icon" style="width:12px;height:12px;" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <div><strong>Pháp lý minh bạch:</strong> Đầy đủ hợp đồng lao động, BHXH và trang bị bảo hộ theo quy định.</div>
+          </li>
+          <li class="commit-item">
+            <span class="commit-check" aria-hidden="true">
+              <svg class="icon" style="width:12px;height:12px;" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <div><strong>Tuyển dụng trực tiếp:</strong> Không qua môi giới, không thu bất kỳ khoản phí nào của người lao động.</div>
+          </li>
+          <li class="commit-item">
+            <span class="commit-check" aria-hidden="true">
+              <svg class="icon" style="width:12px;height:12px;" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <div><strong>Quy trình tuyển dụng rõ ràng:</strong> Tiếp nhận hồ sơ, phỏng vấn, sàng lọc ban đầu và sắp xếp đưa đi test tay nghề tại đối tác/nhà máy.</div>
+          </li>
+          <li class="commit-item">
+            <span class="commit-check" aria-hidden="true">
+              <svg class="icon" style="width:12px;height:12px;" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <div><strong>Định hướng 2027:</strong> Mở rộng nguồn nhân lực cơ khí – đóng tàu ổn định, gắn kết lâu dài.</div>
+          </li>
+        </ul>
+
+        <!-- Khu vực B: Tự động đồng bộ từ Supabase (js/jobs.js) -->
+        <div class="commit-sub-block">
+          <div class="commit-sub-label">Vị trí đang mở tuyển</div>
+          <div class="hero-jobs-wrap" id="hero-open-jobs">
+            <div class="hero-jobs-empty">Đang tải vị trí tuyển dụng...</div>
+          </div>
+        </div>
+
+        <!-- Khu vực C: Kênh tiếp nhận hồ sơ nhanh -->
+        <div class="commit-sub-block">
+          <div class="commit-sub-label">Kênh tiếp nhận hồ sơ nhanh</div>
+          <div class="quick-channels">
+            <a class="channel-pill" href="#dia-chi">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              VP 198/3 Lưu Chí Hiếu
+            </a>
+            <a class="channel-pill" href="mailto:quocdungnhansu@gmail.com">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              Gửi Email HR
+            </a>
+            <a class="channel-pill" href="tel:0967046467">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Hotline
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- TRUST RIBBON CHÂN HERO -->
+    <div class="trust-ribbon">
+      <div class="trust-ribbon-inner">
+        <div class="ribbon-item">
+          <span class="ribbon-icon">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+          </span>
+          <span class="tabular">0₫ Phí Tuyển Dụng</span>
+        </div>
+        <div class="ribbon-item">
+          <span class="ribbon-icon">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          </span>
+          <span class="tabular">100% HĐLĐ &amp; BHXH</span>
+        </div>
+        <div class="ribbon-item">
+          <span class="ribbon-icon">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v2z"/><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"/><path d="M4 15v-3a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v3"/></svg>
+          </span>
+          <span>Trang Bị BHLĐ Đầy Đủ</span>
+        </div>
+        <div class="ribbon-item">
+          <span class="ribbon-icon">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </span>
+          <span>Công – Lương Minh Bạch</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       QUYỀN LỢI NLĐ, CHECKLIST HỒ SƠ & FAQ (#quyen-loi)
+       ====================================================================== -->
+  <section id="quyen-loi" class="section">
+    <div class="container">
+      <div class="section-header reveal">
         <div>
-          <h2>Vị trí & Liên hệ công ty</h2>
-          <p>Xem trực tiếp bản đồ trên trang hoặc bấm mở Google Maps để dẫn đường nhanh chóng.</p>
+          <div class="section-kicker">Quyền lợi &amp; Chuẩn bị hồ sơ</div>
+          <h2>Vì Sao Anh Em Thợ Chọn Gắn Bó Cùng Cơ Khí Quốc Dũng?</h2>
+          <p>Tuyển dụng trực tiếp 0₫ phí, pháp lý rõ ràng và hướng dẫn chi tiết hồ sơ ngay từ bước đầu.</p>
         </div>
       </div>
 
-      <div class="map-grid">
+      <div class="bento-benefits reveal">
+        <article class="spotlight-card fee-stamp-card">
+          <div class="bento-card-inner">
+            <div>
+              <div class="fee-stamp-badge tabular">
+                0₫ <span>Phí tuyển dụng</span>
+              </div>
+              <h3 style="margin-top: 14px;">Tuyển Dụng Trực Tiếp — Không Qua Môi Giới</h3>
+              <p>Tuyệt đối không thu phí hồ sơ, không thu phí thi test tay nghề hay bất kỳ khoản trung gian nào của người lao động.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="spotlight-card bento-span-2">
+          <div class="bento-card-inner">
+            <div class="payroll-split">
+              <div>
+                <div class="bento-icon">
+                  <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                </div>
+                <h3>Công – Lương Đối Chiếu Minh Bạch Từng Kỳ</h3>
+                <p>Ký HĐLĐ trực tiếp với Cơ Khí Quốc Dũng, tham gia BHXH đầy đủ, chấm công &amp; đối chiếu bảng công rõ ràng trước khi chốt lương hàng tháng.</p>
+              </div>
+              <div class="payroll-mini tabular" aria-label="Minh họa phiếu công lương minh bạch">
+                <div class="payroll-mini-head">
+                  <span>Phiếu Đối Chiếu Công – Lương</span>
+                  <span style="color: var(--success);">Đã xác nhận</span>
+                </div>
+                <div class="payroll-mini-row"><span>Hợp đồng lao động</span><strong>Trực tiếp · Quốc Dũng</strong></div>
+                <div class="payroll-mini-row"><span>BHXH &amp; BHLĐ</span><strong>Đầy đủ theo quy định</strong></div>
+                <div class="payroll-mini-row"><span>Đối chiếu ngày công</span><strong>Gửi kiểm tra trước chốt</strong></div>
+                <div class="payroll-mini-row ok"><span>Chi phí tuyển dụng</span><strong>0₫ (Miễn phí)</strong></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="spotlight-card">
+          <div class="bento-card-inner">
+            <div>
+              <div class="bento-icon">
+                <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              </div>
+              <h3>An Toàn Lao Động &amp; BHLĐ Chuẩn Nhà Máy</h3>
+              <p>Trang bị đầy đủ bảo hộ lao động, hướng dẫn nội quy ATLĐ trước khi vào dự án đóng tàu và chế tạo dầu khí ngoài khơi.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="spotlight-card bento-span-2">
+          <div class="bento-card-inner">
+            <div>
+              <div class="bento-icon">
+                <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <h3>Đồng Hành Xuyên Suốt — Định Hướng Việc Làm Ổn Định 2027</h3>
+              <p>Hỗ trợ sát sao từ lúc tiếp nhận hồ sơ, sắp xếp lịch test tay nghề đến khi làm việc thực tế tại công trường, xây dựng đội ngũ cơ khí – đóng tàu gắn kết lâu dài.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="prep-faq-grid reveal">
+        <div class="prep-card">
+          <h3>Checklist Hồ Sơ Dự Tuyển</h3>
+          <p class="prep-sub">Bấm tick từng mục bạn đã chuẩn bị sẵn để kiểm tra nhanh trước khi nộp hồ sơ:</p>
+
+          <div class="checklist-meta tabular">
+            <span>Tiến độ chuẩn bị</span>
+            <span id="checklist-count">0 / 5 (0%)</span>
+          </div>
+          <div class="checklist-track">
+            <div class="checklist-bar" id="checklist-bar"></div>
+          </div>
+
+          <div class="checklist-items" id="checklist-items">
+            <label class="check-label">
+              <input type="checkbox" onchange="updateChecklist()" />
+              <span class="check-text"><strong>CCCD / CMND</strong> (bản sao công chứng còn hạn).</span>
+            </label>
+            <label class="check-label">
+              <input type="checkbox" onchange="updateChecklist()" />
+              <span class="check-text"><strong>Sơ yếu lý lịch</strong> &amp; Đơn xin việc có dán ảnh.</span>
+            </label>
+            <label class="check-label">
+              <input type="checkbox" onchange="updateChecklist()" />
+              <span class="check-text"><strong>Giấy khám sức khỏe</strong> đủ điều kiện lao động cơ khí.</span>
+            </label>
+            <label class="check-label">
+              <input type="checkbox" onchange="updateChecklist()" />
+              <span class="check-text"><strong>Chứng chỉ nghề / Chứng chỉ hàn / ATLĐ</strong> (nếu có).</span>
+            </label>
+            <label class="check-label">
+              <input type="checkbox" onchange="updateChecklist()" />
+              <span class="check-text"><strong>Ảnh thẻ 3×4</strong> (02–04 tấm) &amp; thông tin tài khoản nhận lương.</span>
+            </label>
+          </div>
+
+          <div class="checklist-ready-box" id="checklist-ready-box">
+            <span>Hồ sơ đã sẵn sàng! Gửi ngay cho HR để xếp lịch.</span>
+            <button type="button" class="btn btn-accent" style="min-height: 36px; padding: 6px 12px;" onclick="openQuickApplyModal()">
+              Ứng tuyển ngay
+            </button>
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <h3>Câu Hỏi Thường Gặp (FAQ)</h3>
+          <p class="prep-sub">Giải đáp nhanh những thắc mắc phổ biến nhất của anh em thợ khi ứng tuyển:</p>
+
+          <div class="faq-list" id="faq-list">
+            <div class="faq-item open">
+              <button type="button" class="faq-trigger" aria-expanded="true" onclick="toggleFaq(this)">
+                <span>Nộp hồ sơ hoặc đi test tay nghề có mất phí không?</span>
+                <svg class="icon icon-sm faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="faq-panel">
+                <strong>Hoàn toàn miễn phí (0₫).</strong> Cơ Khí Quốc Dũng tuyển dụng trực tiếp, không qua môi giới và không thu bất kỳ khoản phí nào trong suốt quá trình tiếp nhận, phỏng vấn và test tay nghề.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" onclick="toggleFaq(this)">
+                <span>Quy trình xét tuyển và test tay nghề diễn ra như thế nào?</span>
+                <svg class="icon icon-sm faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="faq-panel">
+                Sau khi tiếp nhận hồ sơ, HR Cơ Khí Quốc Dũng sẽ phỏng vấn và sàng lọc ban đầu. Ứng viên phù hợp sẽ được hướng dẫn nội quy an toàn và sắp xếp đưa đi test tay nghề thực tế tại đối tác/nhà máy.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" onclick="toggleFaq(this)">
+                <span>Khi trúng tuyển sẽ ký hợp đồng lao động với đơn vị nào?</span>
+                <svg class="icon icon-sm faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="faq-panel">
+                Ứng viên trúng tuyển sẽ ký HĐLĐ trực tiếp với <strong>Công ty TNHH TM &amp; DV Cơ Khí Quốc Dũng</strong>, được đóng BHXH, trang bị BHLĐ đầy đủ và tham gia thi công các hạng mục cơ khí tại dự án của đối tác.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" onclick="toggleFaq(this)">
+                <span>Chưa đủ hết giấy tờ công chứng thì có nộp trước được không?</span>
+                <svg class="icon icon-sm faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="faq-panel">
+                Có thể! Bạn chỉ cần bấm <strong>Ứng tuyển nhanh (30 giây)</strong> hoặc gọi Hotline <strong>0967 046 467</strong> để trao đổi kinh nghiệm và xếp lịch phỏng vấn trước, sau đó bổ sung đầy đủ giấy tờ khi hoàn tất thủ tục nhận việc.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" onclick="toggleFaq(this)">
+                <span>Nộp hồ sơ trực tiếp ở đâu và vào khung giờ nào?</span>
+                <svg class="icon icon-sm faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="faq-panel">
+                Văn phòng tiếp nhận tại <strong>Số 198/3 Lưu Chí Hiếu, Phường Rạch Dừa, TP.HCM</strong> từ <strong>Thứ 2 – Thứ 7 (07:30 – 17:00)</strong>, hoặc gửi Email tới <strong>quocdungnhansu@gmail.com</strong>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       QUY TRÌNH 4 BƯỚC — INTERACTIVE ENGINEERING JOURNEY (#quy-trinh)
+       ====================================================================== -->
+  <section id="quy-trinh" class="section section-alt">
+    <div class="container">
+      <div class="journey-shell reveal">
+        <div class="journey-inner">
+          <div class="journey-top">
+            <div>
+              <div class="journey-badge">
+                <span class="pulse-dot"></span>
+                Minh bạch · Rõ ràng · Không qua môi giới
+              </div>
+              <h2>Từ Hồ Sơ Đến Công Trường — Chỉ Qua 4 Bước Chuẩn Mực</h2>
+              <p>Bấm vào từng mốc bên dưới để xem chi tiết cách Cơ Khí Quốc Dũng tiếp nhận, sàng lọc, sắp xếp test tay nghề và đồng hành cùng anh em thợ.</p>
+            </div>
+
+            <div class="journey-controls">
+              <button type="button" class="j-ctrl-btn" id="journey-autoplay-btn" onclick="toggleJourneyAutoplay()">
+                <svg class="icon icon-sm" id="journey-autoplay-icon" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                <span id="journey-autoplay-text">Tạm dừng</span>
+              </button>
+              <button type="button" class="j-ctrl-btn icon-only" aria-label="Bước trước" onclick="stepJourney(-1)">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <button type="button" class="j-ctrl-btn icon-only" aria-label="Bước tiếp theo" onclick="stepJourney(1)">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="pipeline-wrap">
+            <div class="pipeline-track" aria-hidden="true">
+              <div class="pipeline-fill" id="pipeline-fill"></div>
+            </div>
+            <div class="pipeline-nodes" id="pipeline-nodes" role="tablist" aria-label="4 bước quy trình tuyển dụng">
+              <button type="button" class="pipeline-node active" data-step="0" role="tab" aria-selected="true" onclick="goToStep(0, true)">
+                <span class="pipeline-dot tabular">01</span>
+                <span class="pipeline-label">Tiếp nhận hồ sơ</span>
+              </button>
+              <button type="button" class="pipeline-node" data-step="1" role="tab" aria-selected="false" onclick="goToStep(1, true)">
+                <span class="pipeline-dot tabular">02</span>
+                <span class="pipeline-label">Phỏng vấn &amp; Sàng lọc</span>
+              </button>
+              <button type="button" class="pipeline-node" data-step="2" role="tab" aria-selected="false" onclick="goToStep(2, true)">
+                <span class="pipeline-dot tabular">03</span>
+                <span class="pipeline-label">Test tay nghề</span>
+              </button>
+              <button type="button" class="pipeline-node" data-step="3" role="tab" aria-selected="false" onclick="goToStep(3, true)">
+                <span class="pipeline-dot tabular">04</span>
+                <span class="pipeline-label">Ký HĐLĐ &amp; Đồng hành</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="journey-stage" id="journey-stage"></div>
+
+          <div class="journey-overview" id="journey-overview">
+            <button type="button" class="overview-card active" data-step="0" onclick="goToStep(0, true)">
+              <div class="overview-step tabular">BƯỚC 01 · 5 PHÚT</div>
+              <div class="overview-title">Tiếp nhận hồ sơ</div>
+              <div class="overview-sub">Nộp trực tiếp tại VP, Email, Hotline hoặc Form 30 giây — 0₫ phí.</div>
+            </button>
+            <button type="button" class="overview-card" data-step="1" onclick="goToStep(1, true)">
+              <div class="overview-step tabular">BƯỚC 02 · 24–48 GIỜ</div>
+              <div class="overview-title">Phỏng vấn &amp; Sàng lọc</div>
+              <div class="overview-sub">Trao đổi kinh nghiệm thực tế, kiểm tra giấy tờ &amp; ghép đúng vị trí.</div>
+            </button>
+            <button type="button" class="overview-card" data-step="2" onclick="goToStep(2, true)">
+              <div class="overview-step tabular">BƯỚC 03 · THEO LỊCH HẸN</div>
+              <div class="overview-title">Test tay nghề</div>
+              <div class="overview-sub">Hướng dẫn ATLĐ và đưa đi test tay nghề thực tế tại đối tác/nhà máy.</div>
+            </button>
+            <button type="button" class="overview-card" data-step="3" onclick="goToStep(3, true)">
+              <div class="overview-step tabular">BƯỚC 04 · CHÍNH THỨC</div>
+              <div class="overview-title">Ký HĐLĐ &amp; Đồng hành</div>
+              <div class="overview-sub">Ký HĐLĐ trực tiếp, BHXH đầy đủ, cấp BHLĐ &amp; đối chiếu công – lương.</div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       MÔI TRƯỜNG DỰ ÁN & THƯ VIỆN CÔNG NGHIỆP (#doi-tac)
+       ====================================================================== -->
+  <section id="doi-tac" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-kicker">Môi trường thi công</div>
+          <h2>Môi Trường Dự Án &amp; Thư Viện Công Nghiệp</h2>
+          <p>Không gian làm việc chuyên nghiệp chuẩn quốc tế nơi đội ngũ nhân sự Cơ Khí Quốc Dũng tham gia thi công các hạng mục kỹ thuật.</p>
+        </div>
+      </div>
+
+      <div class="env-grid reveal">
+        <article class="env-card">
+          <span class="env-badge">Đóng tàu chuyên dụng · Vốn châu Âu</span>
+          <h3>Nhà Máy Đóng Tàu Chuyên Dụng Tại KCN Đông Xuyên</h3>
+          <p>
+            Môi trường đóng mới tàu chuyên dụng xa bờ phức hợp với quy trình kỹ thuật chuẩn quốc tế, tiêu chuẩn an toàn lao động &amp; trách nhiệm xã hội nghiêm ngặt cùng kế hoạch sản xuất ổn định dài hạn.
+          </p>
+          <div class="env-chips">
+            <span class="env-chip">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              KCN Đông Xuyên · Rạch Dừa
+            </span>
+            <span class="env-chip">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              Tàu Chuyên Dụng Xa Bờ
+            </span>
+            <span class="env-chip">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Chuẩn ATLĐ Quốc Tế
+            </span>
+          </div>
+        </article>
+
+        <article class="env-card">
+          <span class="env-badge">Chế tạo dầu khí Offshore · Vốn Singapore</span>
+          <h3>Tổ Hợp Chế Tạo Hàng Hải &amp; Dầu Khí Ngoài Khơi</h3>
+          <p>
+            Bãi chế tạo quy mô lớn ven sông cùng hệ thống nhà xưởng chuyên biệt, thi công Process Skids, Modules, kết cấu thép và hệ thống đường ống công nghiệp Offshore / Onshore đạt chuẩn khắt khe.
+          </p>
+          <div class="env-chips">
+            <span class="env-chip">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Khu Vực Vũng Tàu · TP.HCM
+            </span>
+            <span class="env-chip">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              Modules &amp; Kết Cấu Offshore
+            </span>
+            <span class="env-chip">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+              Xưởng Chế Tạo Quy Mô Lớn
+            </span>
+          </div>
+        </article>
+      </div>
+
+      <div class="legal-note reveal">
+        Nhân sự ký hợp đồng lao động trực tiếp với <strong>Công ty TNHH TM &amp; DV Cơ Khí Quốc Dũng</strong> và tham gia thi công các hạng mục cơ khí tại dự án của đối tác. Hình ảnh/video bên dưới mang tính minh họa ngành nghề công nghiệp.
+      </div>
+
+      <div class="gallery-toolbar reveal">
+        <h3>Thư Viện Ảnh &amp; Video Ngành Công Nghiệp</h3>
+        <div class="filter-pills" id="gallery-filters" role="tablist" aria-label="Lọc thư viện">
+          <button type="button" class="filter-btn active" data-cat="all" onclick="filterGallery('all', this)">Tất cả</button>
+          <button type="button" class="filter-btn" data-cat="video" onclick="filterGallery('video', this)">Video</button>
+          <button type="button" class="filter-btn" data-cat="shipbuilding" onclick="filterGallery('shipbuilding', this)">Đóng tàu</button>
+          <button type="button" class="filter-btn" data-cat="welding" onclick="filterGallery('welding', this)">Hàn &amp; Lắp ống</button>
+          <button type="button" class="filter-btn" data-cat="offshore" onclick="filterGallery('offshore', this)">Chế tạo Offshore</button>
+        </div>
+      </div>
+
+      <div class="bento-gallery reveal" id="gallery-grid"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       TUYỂN DỤNG (#tuyen-dung)
+       ====================================================================== -->
+  <section id="tuyen-dung" class="section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-kicker">Cơ hội việc làm</div>
+          <h2>Vị Trí Đang Mở Tuyển</h2>
+          <p>Ứng tuyển trực tiếp 0₫ phí — chọn vị trí phù hợp và bấm Ứng tuyển nhanh 30 giây, gửi Email hoặc gọi thẳng HR.</p>
+        </div>
+      </div>
+
+      <!-- Toolbar quản trị chỉ hiện khi body.is-staff -->
+      <div class="staff-toolbar">
+        <div class="staff-toolbar-left">
+          <span class="staff-badge-ok">HR Đang đăng nhập</span>
+          <span>Thêm, sửa hoặc xóa tin tuyển dụng sẽ tự cập nhật đồng bộ ra thanh Marquee và thẻ Hero.</span>
+        </div>
+        <div class="staff-toolbar-actions">
+          <button type="button" class="btn btn-primary" onclick="openJobModal()">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Thêm tin tuyển dụng
+          </button>
+        </div>
+      </div>
+
+      <div class="jobs-grid reveal" id="jobs-grid"></div>
+
+      <div class="talent-banner reveal">
+        <div>
+          <h3>Chưa thấy đúng vị trí của bạn?</h3>
+          <p>Gửi trước thông tin tay nghề (Hàn 6G, Lắp kết cấu, Mechanic, Hỏa công...) — Cơ Khí Quốc Dũng chủ động gọi ngay khi có đợt test mới!</p>
+        </div>
+        <button type="button" class="btn btn-accent" onclick="openQuickApplyModal('Đăng ký nhận lịch test đợt mới')">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          Đăng ký nhận lịch test
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       VỊ TRÍ & BẢN ĐỒ GOOGLE MAPS (#dia-chi)
+       ====================================================================== -->
+  <section id="dia-chi" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-kicker">Liên hệ &amp; Chỉ đường</div>
+          <h2>Vị Trí &amp; Bản Đồ Google Maps</h2>
+          <p>Tra cứu nhanh địa chỉ văn phòng tiếp nhận hồ sơ, sao chép thông tin 1 chạm hoặc mở Google Maps dẫn đường ngay.</p>
+        </div>
+      </div>
+
+      <div class="map-grid reveal">
         <div class="map-box">
+          <div class="map-topbar">
+            <span class="map-topbar-addr">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Số 198/3 Lưu Chí Hiếu, Phường Rạch Dừa, TP.HCM
+            </span>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=198/3+Luu+Chi+Hieu,+Phuong+Rach+Dua,+TP.+Ho+Chi+Minh"
+              target="_blank"
+              rel="noopener noreferrer"
+              style="color: var(--hover-blue); text-decoration: none; font-size: 12.5px; white-space: nowrap;"
+            >
+              Mở Maps
+            </a>
+          </div>
           <div class="map-frame-wrap">
             <iframe
               id="company-map-iframe"
@@ -122,99 +696,235 @@
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
               allowfullscreen
-              title="Bản đồ vị trí Công ty Cơ Khí Quốc Dũng">
-            </iframe>
+              title="Bản đồ vị trí Công ty Cơ Khí Quốc Dũng"
+            ></iframe>
           </div>
         </div>
 
         <div class="info-card">
           <div>
-            <span class="company-badge">TRỤ SỞ CHÍNH</span>
+            <span class="company-badge">TRỤ SỞ TIẾP NHẬN HỒ SƠ</span>
             <h3>CÔNG TY TNHH THƯƠNG MẠI VÀ DỊCH VỤ CƠ KHÍ QUỐC DŨNG</h3>
-            <ul class="info-list">
-              <li><strong>MST:</strong> <span>0312345678</span></li>
-              <li><strong>Địa chỉ:</strong> <span>Số 198/3 Lưu Chí Hiếu, Phường Rạch Dừa, TP.HCM</span></li>
-              <li>
-                <strong>Điện thoại:</strong>
-                <span>
-                  <a href="tel:0967046467">0967 046 467</a> – <a href="tel:0918532948">0918 532 948</a>
-                </span>
+
+            <ul class="contact-list">
+              <li class="contact-item">
+                <div class="contact-item-left">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  <div>
+                    <div class="contact-label">Mã số thuế</div>
+                    <div class="contact-val tabular">0312345678</div>
+                  </div>
+                </div>
+                <button type="button" class="copy-mini-btn" aria-label="Sao chép MST" title="Sao chép MST" onclick="copyText('0312345678', 'Đã sao chép MST: 0312345678')">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
               </li>
-              <li><strong>Email:</strong> <span>quocdungnhansu@gmail.com</span></li>
-              <li><strong>Giờ làm:</strong> <span>Thứ 2 – Thứ 7 (07:30 – 17:00)</span></li>
+
+              <li class="contact-item">
+                <div class="contact-item-left">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <div>
+                    <div class="contact-label">Địa chỉ</div>
+                    <div class="contact-val">Số 198/3 Lưu Chí Hiếu, Phường Rạch Dừa, TP.HCM</div>
+                  </div>
+                </div>
+                <button type="button" class="copy-mini-btn" aria-label="Sao chép địa chỉ" title="Sao chép địa chỉ" onclick="copyText('Số 198/3 Lưu Chí Hiếu, Phường Rạch Dừa, TP.HCM', 'Đã sao chép địa chỉ công ty')">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+              </li>
+
+              <li class="contact-item">
+                <div class="contact-item-left">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  <div>
+                    <div class="contact-label">Điện thoại</div>
+                    <div class="contact-val tabular">
+                      <a href="tel:0967046467">0967 046 467</a> – <a href="tel:0918532948">0918 532 948</a>
+                    </div>
+                  </div>
+                </div>
+                <button type="button" class="copy-mini-btn" aria-label="Sao chép SĐT" title="Sao chép SĐT" onclick="copyText('0967046467', 'Đã sao chép SĐT: 0967 046 467')">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+              </li>
+
+              <li class="contact-item">
+                <div class="contact-item-left">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                  <div>
+                    <div class="contact-label">Email chính thức</div>
+                    <div class="contact-val">
+                      <a href="mailto:quocdungnhansu@gmail.com">quocdungnhansu@gmail.com</a>
+                    </div>
+                  </div>
+                </div>
+                <button type="button" class="copy-mini-btn" aria-label="Sao chép Email" title="Sao chép Email" onclick="copyText('quocdungnhansu@gmail.com', 'Đã sao chép Email nhân sự')">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+              </li>
+
+              <li class="contact-item">
+                <div class="contact-item-left">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <div>
+                    <div class="contact-label">Giờ làm việc</div>
+                    <div class="contact-val tabular">Thứ 2 – Thứ 7 (07:30 – 17:00)</div>
+                  </div>
+                </div>
+              </li>
             </ul>
           </div>
 
-          <div class="actions">
+          <div class="info-actions">
             <a
               class="btn btn-primary"
               href="https://www.google.com/maps/search/?api=1&query=198/3+Luu+Chi+Hieu,+Phuong+Rach+Dua,+TP.+Ho+Chi+Minh"
               target="_blank"
-              rel="noopener noreferrer">
+              rel="noopener noreferrer"
+            >
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
               Mở Google Maps / Chỉ đường
             </a>
-
-            <a class="btn btn-secondary" href="tel:0967046467">Gọi ngay</a>
+            <a class="btn btn-accent" href="tel:0967046467">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Gọi ngay
+            </a>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- TUYỂN DỤNG -->
-    <section id="tuyen-dung" class="section-block">
-      <div class="section-header">
-        <div>
-          <h2>Tuyển dụng</h2>
-          <p>Các vị trí đang mở tuyển tại công ty. Liên hệ trực tiếp qua email hoặc hotline để ứng tuyển.</p>
-        </div>
-      </div>
-
-      <div class="staff-toolbar">
-        <div class="staff-toolbar-info">
-          <strong>Chế độ chỉnh sửa (Nhân viên):</strong> Bạn có thể thêm, sửa hoặc xóa tin tuyển dụng. Thanh chạy chữ phía trên sẽ tự cập nhật theo.
-        </div>
-        <div class="staff-toolbar-actions">
-          <button type="button" class="btn btn-primary" onclick="openJobModal()">+ Thêm tin tuyển dụng</button>
-        </div>
-      </div>
-
-      <div class="jobs-grid" id="jobs-grid"></div>
-    </section>
-  </main>
-
+  <!-- ======================================================================
+       FOOTER 3 CỘT
+       ====================================================================== -->
   <footer class="footer">
-    <div class="footer-inner">
-      <span>© CÔNG TY TNHH THƯƠNG MẠI VÀ DỊCH VỤ CƠ KHÍ QUỐC DŨNG</span>
-      <span>Địa chỉ: Số 198/3 Lưu Chí Hiếu, Phường Rạch Dừa, TP.HCM</span>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/images/shortcuticon_noel.png" alt="Logo Cơ Khí Quốc Dũng" class="brand-logo-img" />
+            <div class="footer-brand-name">CƠ KHÍ QUỐC DŨNG</div>
+          </div>
+          <p class="footer-desc">
+            Tuyển dụng nhân sự cơ khí làm việc trực tiếp cho Cơ Khí Quốc Dũng, tham gia thi công tại các dự án đóng tàu &amp; chế tạo ngoài khơi — minh bạch pháp lý và gắn kết lâu dài.
+          </p>
+        </div>
+
+        <div>
+          <h4>Điều hướng nhanh</h4>
+          <ul class="footer-links">
+            <li><a href="#quyen-loi">Quyền lợi &amp; Hồ sơ</a></li>
+            <li><a href="#quy-trinh">Quy trình 4 bước</a></li>
+            <li><a href="#doi-tac">Môi trường dự án</a></li>
+            <li><a href="#tuyen-dung">Tuyển dụng</a></li>
+            <li><a href="#dia-chi">Địa chỉ &amp; Bản đồ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Thông tin liên hệ</h4>
+          <ul class="footer-links tabular">
+            <li>MST: 0312345678</li>
+            <li>Số 198/3 Lưu Chí Hiếu, Phường Rạch Dừa, TP.HCM</li>
+            <li>Điện thoại: <a href="tel:0967046467">0967 046 467</a> – <a href="tel:0918532948">0918 532 948</a></li>
+            <li>Email: <a href="mailto:quocdungnhansu@gmail.com">quocdungnhansu@gmail.com</a></li>
+            <li>Giờ làm việc: Thứ 2 – Thứ 7 (07:30 – 17:00)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 CÔNG TY TNHH THƯƠNG MẠI VÀ DỊCH VỤ CƠ KHÍ QUỐC DŨNG</span>
+        <span>Số 198/3 Lưu Chí Hiếu, Phường Rạch Dừa, TP.HCM</span>
+      </div>
     </div>
   </footer>
 
-  <!-- MODAL ĐĂNG NHẬP -->
-  <div class="modal-backdrop" id="login-modal" onclick="if(event.target===this) closeLoginModal()">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3>Đăng nhập Nhân viên</h3>
-        <button type="button" class="modal-close" onclick="closeLoginModal()">×</button>
-      </div>
+  <!-- FLOATING QUICK BAR (GÓC DƯỚI PHẢI) -->
+  <div class="floating-bar" id="floating-bar" aria-label="Hành động nhanh">
+    <button type="button" class="float-apply-btn" onclick="openQuickApplyModal()">
+      <svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      Ứng tuyển nhanh
+    </button>
+    <a class="float-icon-btn" href="tel:0967046467" aria-label="Gọi Hotline" title="Gọi 0967 046 467">
+      <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    </a>
+    <button type="button" class="float-icon-btn" aria-label="Lên đầu trang" title="Lên đầu trang" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+      <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+  </div>
 
+  <!-- TOAST THÔNG BÁO -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg class="icon icon-sm" style="color: #4ade80;" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    <span id="toast-text">Đã sao chép</span>
+  </div>
+
+  <!-- ======================================================================
+       MODAL ỨNG TUYỂN NHANH 30 GIÂY
+       ====================================================================== -->
+  <div class="modal-backdrop" id="quick-apply-modal" onclick="if(event.target===this) closeQuickApplyModal()">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="quick-apply-title">
+      <div class="modal-header">
+        <h3 id="quick-apply-title">Ứng Tuyển Nhanh (30 Giây)</h3>
+        <button type="button" class="modal-close" aria-label="Đóng" onclick="closeQuickApplyModal()">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="form-hint">
+        Điền nhanh thông tin bên dưới để hệ thống tự soạn sẵn nội dung gửi Email cho HR hoặc Copy gửi qua Zalo / gọi Hotline <strong>0967 046 467</strong> (0₫ phí).
+      </div>
+      <form id="quick-apply-form" onsubmit="sendQuickApplyEmail(event)">
+        <div class="form-group">
+          <label for="qa-name">Họ và tên *</label>
+          <input id="qa-name" type="text" placeholder="Ví dụ: Nguyễn Văn A" required />
+        </div>
+        <div class="form-group">
+          <label for="qa-phone">Số điện thoại / Zalo *</label>
+          <input id="qa-phone" type="tel" placeholder="Ví dụ: 09xx xxx xxx" required />
+        </div>
+        <div class="form-group">
+          <label for="qa-role">Vị trí quan tâm *</label>
+          <input id="qa-role" type="text" placeholder="Ví dụ: Thợ lắp ống / Thợ hàn 3G CO2" required />
+        </div>
+        <div class="form-group">
+          <label for="qa-exp">Kinh nghiệm ngắn</label>
+          <textarea id="qa-exp" rows="3" placeholder="Ví dụ: 3 năm lắp ống công nghiệp, biết đọc bản vẽ ISO, có thể đi test tay nghề ngay."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="copyQuickApplyText()">Copy gửi Zalo</button>
+          <button type="submit" class="btn btn-accent">Mở Email gửi HR ngay</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL ĐĂNG NHẬP NHÂN VIÊN (#login-modal)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="login-modal" onclick="if(event.target===this) closeLoginModal()">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="login-title">
+      <div class="modal-header">
+        <h3 id="login-title">Đăng nhập Nhân viên</h3>
+        <button type="button" class="modal-close" aria-label="Đóng" onclick="closeLoginModal()">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
       <div class="form-hint">
         Dành cho bộ phận Nhân sự (HR) cập nhật tin tuyển dụng.<br />
         (Khách xem web không cần đăng nhập)
       </div>
-
       <form onsubmit="submitLogin(event)">
         <div class="form-group">
           <label for="login-user">Email nhân sự</label>
           <input id="login-user" type="email" placeholder="name@cokhiquocdung.vn" required />
         </div>
-
         <div class="form-group">
           <label for="login-pass">Mật khẩu</label>
           <input id="login-pass" type="password" placeholder="Nhập mật khẩu" required />
         </div>
-
-        <p class="form-error" id="login-error">Sai tài khoản hoặc mật khẩu.</p>
-
+        <p class="form-error" id="login-error">Sai email hoặc mật khẩu nhân sự.</p>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" onclick="closeLoginModal()">Hủy</button>
           <button type="submit" class="btn btn-primary">Đăng nhập</button>
@@ -223,37 +933,35 @@
     </div>
   </div>
 
-  <!-- MODAL THÊM / SỬA TIN -->
+  <!-- ======================================================================
+       MODAL THÊM / SỬA TIN TUYỂN DỤNG (#job-modal)
+       ====================================================================== -->
   <div class="modal-backdrop" id="job-modal" onclick="if(event.target===this) closeJobModal()">
-    <div class="modal-box">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="job-modal-title">
       <div class="modal-header">
         <h3 id="job-modal-title">Thêm tin tuyển dụng</h3>
-        <button type="button" class="modal-close" onclick="closeJobModal()">×</button>
+        <button type="button" class="modal-close" aria-label="Đóng" onclick="closeJobModal()">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
-
       <form onsubmit="saveJob(event)">
         <input type="hidden" id="job-edit-index" value="-1" />
-
         <div class="form-group">
           <label for="job-title-input">Chức danh *</label>
-          <input id="job-title-input" type="text" placeholder="Ví dụ: Thợ cơ khí / Hàn tiện" required />
+          <input id="job-title-input" type="text" placeholder="Ví dụ: Thợ lắp ống" required />
         </div>
-
         <div class="form-group">
           <label for="job-qty-input">Số lượng *</label>
-          <input id="job-qty-input" type="text" placeholder="Ví dụ: 02" required />
+          <input id="job-qty-input" type="text" placeholder="Ví dụ: 20" required />
         </div>
-
         <div class="form-group">
           <label for="job-meta-input">Hình thức làm việc</label>
-          <input id="job-meta-input" type="text" placeholder="Ví dụ: Toàn thời gian · Làm việc tại xưởng" />
+          <input id="job-meta-input" type="text" placeholder="Toàn thời gian · Thi công tại dự án" />
         </div>
-
         <div class="form-group">
-          <label for="job-req-input">Yêu cầu (mỗi dòng là 1 gạch đầu dòng) *</label>
-          <textarea id="job-req-input" rows="4" placeholder="Có kinh nghiệm vận hành máy cơ khí&#10;Cẩn thận, trung thực, chịu khó" required></textarea>
+          <label for="job-req-input">Yêu cầu (mỗi dòng là 1 ý) *</label>
+          <textarea id="job-req-input" rows="4" placeholder="Có kinh nghiệm lắp đặt đường ống công nghiệp&#10;Biết đọc hiểu bản vẽ ISO" required></textarea>
         </div>
-
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" onclick="closeJobModal()">Hủy</button>
           <button type="submit" class="btn btn-primary">Lưu tin tuyển dụng</button>
@@ -262,13 +970,35 @@
     </div>
   </div>
 
+  <!-- ======================================================================
+       MODAL LIGHTBOX XEM ẢNH / VIDEO
+       ====================================================================== -->
+  <div class="modal-backdrop" id="lightbox-modal" onclick="if(event.target===this) closeLightbox()">
+    <div class="modal-box lightbox-box" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+      <div class="modal-header">
+        <h3 id="lightbox-title">Xem chi tiết</h3>
+        <button type="button" class="modal-close" aria-label="Đóng" onclick="closeLightbox()">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="lightbox-stage" id="lightbox-stage"></div>
+      <div class="lightbox-nav">
+        <p class="lightbox-desc" id="lightbox-desc"></p>
+        <div class="lightbox-nav-btns">
+          <button type="button" class="btn btn-ghost-light" style="min-height: 36px; padding: 6px 12px;" onclick="stepLightbox(-1)">Trước</button>
+          <button type="button" class="btn btn-ghost-light" style="min-height: 36px; padding: 6px 12px;" onclick="stepLightbox(1)">Sau</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Thư viện Supabase CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <!-- Các module của dự án -->
-  <script src="js/supabase-client.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/jobs.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/supabase-client.js?v=3"></script>
+  <script src="js/auth.js?v=3"></script>
+  <script src="js/jobs.js?v=3"></script>
+  <script src="js/main.js?v=3"></script>
   <!-- <script src="themes/christmas.js"></script> -->
 </body>
 </html>
