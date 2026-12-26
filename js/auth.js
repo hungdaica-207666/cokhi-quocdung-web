@@ -4,7 +4,7 @@ function isStaffLoggedIn() {
   return currentStaffUser !== null;
 }
 
-// Hàm cập nhật hiển thị Avatar (ảnh thật nếu có, không có thì hiện 2 chữ cái đầu)
+// Cập nhật hiển thị Avatar (ưu tiên ảnh thật, chưa có thì hiện 2 chữ cái đầu)
 function applyAvatarUI(avatarUrl, initials) {
   const imgSmall = document.getElementById("user-avatar-img-small");
   const imgLarge = document.getElementById("user-avatar-img-large");
@@ -12,17 +12,28 @@ function applyAvatarUI(avatarUrl, initials) {
   const initLarge = document.getElementById("user-avatar-large");
 
   if (avatarUrl) {
-    // Thêm tham số thời gian ?t=... để trình duyệt tải ảnh mới ngay lập tức
     const freshUrl = `${avatarUrl}?t=${Date.now()}`;
-    if (imgSmall) { imgSmall.src = freshUrl; imgSmall.style.display = "block"; }
-    if (imgLarge) { imgLarge.src = freshUrl; imgLarge.style.display = "block"; }
+    if (imgSmall) {
+      imgSmall.src = freshUrl;
+      imgSmall.style.display = "block";
+    }
+    if (imgLarge) {
+      imgLarge.src = freshUrl;
+      imgLarge.style.display = "block";
+    }
     if (initSmall) initSmall.style.display = "none";
     if (initLarge) initLarge.style.display = "none";
   } else {
     if (imgSmall) imgSmall.style.display = "none";
     if (imgLarge) imgLarge.style.display = "none";
-    if (initSmall) { initSmall.textContent = initials; initSmall.style.display = "flex"; }
-    if (initLarge) { initLarge.textContent = initials; initLarge.style.display = "flex"; }
+    if (initSmall) {
+      initSmall.textContent = initials || "HR";
+      initSmall.style.display = "flex";
+    }
+    if (initLarge) {
+      initLarge.textContent = initials || "HR";
+      initLarge.style.display = "flex";
+    }
   }
 }
 
@@ -55,7 +66,143 @@ function syncAuthUI() {
   }
 }
 
-// Xử lý mở menu & upload ảnh đại diện mới
+function openLoginModal() {
+  if (isStaffLoggedIn()) {
+    if (typeof showToast === "function") {
+      showToast("Bạn đang đăng nhập chế độ Nhân sự (HR)");
+    }
+    return;
+  }
+
+  const errorEl = document.getElementById("login-error");
+  const userInput = document.getElementById("login-user");
+  const passInput = document.getElementById("login-pass");
+  const modal = document.getElementById("login-modal");
+
+  if (errorEl) errorEl.style.display = "none";
+  if (userInput) userInput.value = "";
+  if (passInput) passInput.value = "";
+  if (modal) {
+    modal.classList.add("open");
+    setTimeout(() => {
+      if (userInput) userInput.focus();
+    }, 60);
+  }
+}
+
+function closeLoginModal() {
+  const modal = document.getElementById("login-modal");
+  if (modal) modal.classList.remove("open");
+}
+
+async function handleAuthButton() {
+  if (isStaffLoggedIn()) {
+    if (typeof supabaseClient !== "undefined") {
+      await supabaseClient.auth.signOut();
+    }
+    if (typeof showToast === "function") {
+      showToast("Đã đăng xuất về chế độ Khách xem");
+    }
+  } else {
+    openLoginModal();
+  }
+}
+
+async function submitLogin(e) {
+  e.preventDefault();
+  if (typeof supabaseClient === "undefined") return;
+
+  const email = document.getElementById("login-user").value.trim();
+  const password = document.getElementById("login-pass").value.trim();
+  const errorEl = document.getElementById("login-error");
+  const submitBtn = e.target.querySelector('button[type="submit"]');
+
+  if (errorEl) errorEl.style.display = "none";
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Đang kiểm tra...";
+  }
+
+  try {
+    const { error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) {
+      if (errorEl) {
+        errorEl.textContent = "Sai email hoặc mật khẩu nhân sự.";
+        errorEl.style.display = "block";
+      }
+    } else {
+      closeLoginModal();
+      if (typeof showToast === "function") {
+        showToast("Đăng nhập Nhân sự thành công");
+      }
+    }
+  } catch (err) {
+    console.error("Lỗi đăng nhập:", err);
+    if (errorEl) {
+      errorEl.textContent = "Không thể kết nối máy chủ đăng nhập. Vui lòng thử lại.";
+      errorEl.style.display = "block";
+    }
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Đăng nhập";
+    }
+  }
+}
+
+// Kiểm tra đường dẫn ẩn #staff hoặc ?mode=staff
+function checkStaffUrlTrigger() {
+  const hash = window.location.hash.toLowerCase();
+  const params = new URLSearchParams(window.location.search);
+  const mode = (params.get("mode") || "").toLowerCase();
+
+  if (hash === "#staff" || mode === "staff") {
+    openLoginModal();
+  }
+}
+
+// Thiết lập Combo mở đăng nhập ẩn: #staff + Ctrl/Cmd+Shift+L + chạm 5 lần Logo
+function setupHiddenStaffTriggers() {
+  // 1. Theo dõi khi người dùng gõ thêm #staff trên thanh địa chỉ
+  window.addEventListener("hashchange", checkStaffUrlTrigger);
+
+  // 2. Phím tắt Ctrl + Shift + L (hoặc Cmd + Shift + L trên Mac)
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "l") {
+      e.preventDefault();
+      openLoginModal();
+    }
+  });
+
+  // 3. Chạm / click 5 lần liên tiếp vào Logo trong vòng 1,8 giây
+  const brandLink = document.querySelector(".brand");
+  if (brandLink) {
+    let tapCount = 0;
+    let tapTimer = null;
+
+    brandLink.addEventListener("click", (e) => {
+      tapCount += 1;
+      clearTimeout(tapTimer);
+
+      if (tapCount >= 5) {
+        e.preventDefault();
+        tapCount = 0;
+        openLoginModal();
+        return;
+      }
+
+      tapTimer = setTimeout(() => {
+        tapCount = 0;
+      }, 1800);
+    });
+  }
+}
+
+// Gắn sự kiện User Dropdown & Upload Avatar (chỉ chạy 1 lần duy nhất)
 document.addEventListener("DOMContentLoaded", () => {
   const avatarBtn = document.getElementById("user-avatar-btn");
   const dropdown = document.getElementById("user-dropdown");
@@ -68,6 +215,10 @@ document.addEventListener("DOMContentLoaded", () => {
       dropdown.classList.toggle("open");
     });
 
+    dropdown.addEventListener("click", (e) => {
+      e.stopPropagation();
+    });
+
     document.addEventListener("click", (e) => {
       if (!dropdown.contains(e.target) && !avatarBtn.contains(e.target)) {
         dropdown.classList.remove("open");
@@ -78,134 +229,97 @@ document.addEventListener("DOMContentLoaded", () => {
   if (fileInput) {
     fileInput.addEventListener("change", async (e) => {
       const file = e.target.files?.[0];
-      if (!file || !currentStaffUser) return;
+      if (!file || !currentStaffUser || typeof supabaseClient === "undefined") return;
 
-      // Kiểm tra dung lượng tối đa 2MB
       if (file.size > 2 * 1024 * 1024) {
-        if (statusEl) statusEl.textContent = "Ảnh tối đa 2MB!";
+        if (statusEl) {
+          statusEl.style.color = "#dc2626";
+          statusEl.textContent = "Ảnh tối đa 2MB!";
+        }
+        fileInput.value = "";
         return;
       }
 
       try {
-        if (statusEl) statusEl.textContent = "Đang tải ảnh lên...";
+        if (statusEl) {
+          statusEl.style.color = "";
+          statusEl.textContent = "Đang tải ảnh lên...";
+        }
 
-        // Lấy client Supabase (hỗ trợ cả 2 tên biến phổ biến)
-        // Gọi trực tiếp biến supabaseClient đã khai báo trong js/supabase-client.js
         const sb = supabaseClient;
-        const fileExt = file.name.split(".").pop();
+        const rawExt = (file.name.split(".").pop() || "jpg").toLowerCase();
+        const fileExt = rawExt.replace(/[^a-z0-9]/g, "") || "jpg";
         const filePath = `${currentStaffUser.id}/avatar.${fileExt}`;
 
-        // 1. Upload file đè lên Supabase Storage (bucket 'avatars')
         const { error: uploadError } = await sb.storage
           .from("avatars")
           .upload(filePath, file, { upsert: true });
 
         if (uploadError) throw uploadError;
 
-        // 2. Lấy đường dẫn công khai của ảnh
         const { data: urlData } = sb.storage.from("avatars").getPublicUrl(filePath);
         const publicUrl = urlData.publicUrl;
 
-        // 3. Lưu đường dẫn vào tài khoản người dùng trên Supabase Auth
         const { data: updatedData, error: updateError } = await sb.auth.updateUser({
           data: { avatar_url: publicUrl }
         });
 
         if (updateError) throw updateError;
 
-        // 4. Cập nhật giao diện ngay lập tức
         currentStaffUser = updatedData.user;
         applyAvatarUI(publicUrl, "");
+
         if (statusEl) {
+          statusEl.style.color = "";
           statusEl.textContent = "Đã cập nhật ảnh!";
-          setTimeout(() => { statusEl.textContent = ""; }, 2500);
+          setTimeout(() => {
+            statusEl.textContent = "";
+          }, 2500);
+        }
+        if (typeof showToast === "function") {
+          showToast("Đã cập nhật ảnh đại diện");
         }
       } catch (err) {
         console.error("Lỗi upload avatar:", err);
         if (statusEl) {
-          statusEl.textContent = `Chi tiết lỗi: ${err.message || err.error_description || JSON.stringify(err)}`;
           statusEl.style.color = "#dc2626";
+          statusEl.textContent = `Lỗi tải ảnh: ${err.message || "Vui lòng thử lại"}`;
         }
       } finally {
         fileInput.value = "";
       }
     });
   }
-});
 
-// Xử lý bật/tắt hộp thông tin khi bấm vào Avatar tròn
-document.addEventListener("DOMContentLoaded", () => {
-  const avatarBtn = document.getElementById("user-avatar-btn");
-  const dropdown = document.getElementById("user-dropdown");
-
-  if (avatarBtn && dropdown) {
-    avatarBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      dropdown.classList.toggle("open");
-    });
-
-    document.addEventListener("click", (e) => {
-      if (!dropdown.contains(e.target) && !avatarBtn.contains(e.target)) {
-        dropdown.classList.remove("open");
-      }
-    });
-  }
+  setupHiddenStaffTriggers();
 });
 
 async function initAuth() {
-  // Kiểm tra phiên đăng nhập hiện tại khi tải trang
-  const { data: { session } } = await supabaseClient.auth.getSession();
-  currentStaffUser = session ? session.user : null;
-  syncAuthUI();
+  if (typeof supabaseClient === "undefined") {
+    console.error("Không tìm thấy supabaseClient.");
+    syncAuthUI();
+    return;
+  }
 
-  // Tự động lắng nghe khi đăng nhập hoặc đăng xuất
-  supabaseClient.auth.onAuthStateChange((_event, session) => {
+  try {
+    const { data: { session } } = await supabaseClient.auth.getSession();
     currentStaffUser = session ? session.user : null;
     syncAuthUI();
-    if (typeof loadAndRenderJobs === "function") {
-      loadAndRenderJobs();
-    }
-  });
-}
 
-async function handleAuthButton() {
-  if (isStaffLoggedIn()) {
-    await supabaseClient.auth.signOut();
-  } else {
-    document.getElementById("login-error").style.display = "none";
-    document.getElementById("login-user").value = "";
-    document.getElementById("login-pass").value = "";
-    document.getElementById("login-modal").classList.add("open");
-  }
-}
+    supabaseClient.auth.onAuthStateChange((event, session) => {
+      currentStaffUser = session ? session.user : null;
+      syncAuthUI();
+      if (
+        (event === "SIGNED_IN" || event === "SIGNED_OUT") &&
+        typeof loadAndRenderJobs === "function"
+      ) {
+        loadAndRenderJobs();
+      }
+    });
 
-function closeLoginModal() {
-  document.getElementById("login-modal").classList.remove("open");
-}
-
-async function submitLogin(e) {
-  e.preventDefault();
-  const email = document.getElementById("login-user").value.trim();
-  const password = document.getElementById("login-pass").value.trim();
-  const errorEl = document.getElementById("login-error");
-  const submitBtn = e.target.querySelector('button[type="submit"]');
-
-  errorEl.style.display = "none";
-  submitBtn.disabled = true;
-  submitBtn.textContent = "Đang kiểm tra...";
-
-  const { error } = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  submitBtn.disabled = false;
-  submitBtn.textContent = "Đăng nhập";
-
-  if (error) {
-    errorEl.textContent = "Sai email hoặc mật khẩu nhân sự.";
-    errorEl.style.display = "block";
-  } else {
-    closeLoginModal();
+    checkStaffUrlTrigger();
+  } catch (err) {
+    console.error("Lỗi khởi tạo xác thực:", err);
+    syncAuthUI();
   }
 }
