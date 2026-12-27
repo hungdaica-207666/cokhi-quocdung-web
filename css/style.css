@@ -640,6 +640,10 @@ body.is-staff .user-menu {
   100% { transform: translateX(-50%); }
 }
 
+.marquee-group .tet-only-marquee {
+  display: none;
+}
+
 /* ==========================================================================
    5. HERO SECTION ĐIỆN ẢNH (CINEMATIC FULL-BLEED)
    ========================================================================== */
