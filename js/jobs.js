@@ -18,33 +18,36 @@ function renderMarquee(jobs) {
   const track = document.getElementById("marquee-track");
   if (!track) return;
 
-  if (!jobs.length) {
-    const emptyGroup = `
-      <div class="marquee-group">
-        <a href="#dia-chi" class="marquee-item">
-          <span class="marquee-tag"><span class="pulse-dot"></span>THÔNG BÁO</span>
-          <span>Đang cập nhật vị trí mới — Tiếp nhận hồ sơ trực tiếp tại 198/3 Lưu Chí Hiếu hoặc Hotline 0967 046 467</span>
-        </a>
-        <span class="marquee-sep">•</span>
-      </div>`;
-    track.innerHTML = emptyGroup + emptyGroup;
-    return;
-  }
+  const defaultWishHtml = `
+    <a href="#lixi-2027" class="marquee-item tet-only-marquee tet-wish-trigger" title="Bấm để mở bao Lì Xì 2027">
+      <span class="marquee-tag"><span class="pulse-dot"></span>🧧 XUÂN 2027</span>
+      <span class="tet-wish-marquee-text"><strong>KÍNH CHÚC ĐỐI TÁC &amp; ANH EM THỢ AN KHANG – THỊNH VƯỢNG – VỮNG TAY NGHỀ</strong></span>
+    </a>
+    <span class="marquee-sep tet-only-marquee">•</span>`;
 
-  const itemsHtml = jobs
-    .map(
-      (job) => `
-      <a href="#tuyen-dung" class="marquee-item tabular">
-        <span class="marquee-tag"><span class="pulse-dot"></span>TUYỂN DỤNG</span>
-        <span><strong>${escapeHtml(job.title)}</strong> (SL: ${escapeHtml(job.qty)})</span>
+  const jobsHtml = jobs.length
+    ? jobs
+        .map(
+          (job) => `
+          <a href="#tuyen-dung" class="marquee-item tabular">
+            <span class="marquee-tag"><span class="pulse-dot"></span>TUYỂN DỤNG</span>
+            <span><strong>${escapeHtml(job.title)}</strong> (SL: ${escapeHtml(job.qty)})</span>
+          </a>
+          <span class="marquee-sep">•</span>`
+        )
+        .join("")
+    : `
+      <a href="#dia-chi" class="marquee-item">
+        <span class="marquee-tag"><span class="pulse-dot"></span>THÔNG BÁO</span>
+        <span>Đang cập nhật vị trí mới — Tiếp nhận hồ sơ trực tiếp tại 198/3 Lưu Chí Hiếu hoặc Hotline 0967 046 467</span>
       </a>
-      <span class="marquee-sep">•</span>`
-    )
-    .join("");
+      <span class="marquee-sep">•</span>`;
+
+  const groupContent = defaultWishHtml + jobsHtml;
 
   track.innerHTML = `
-    <div class="marquee-group">${itemsHtml}</div>
-    <div class="marquee-group" aria-hidden="true">${itemsHtml}</div>
+    <div class="marquee-group">${groupContent}</div>
+    <div class="marquee-group" aria-hidden="true">${groupContent}</div>
   `;
 }
 
